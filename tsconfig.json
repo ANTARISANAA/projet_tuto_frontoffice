@@ -1,0 +1,31 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ],
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "target": "ESNext",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "types": ["react"],
+    "outDir": "./dist/",
+    "noImplicitAny": true,
+    "module": "esnext",
+    "jsx": "react-jsx",
+    "allowJs": false,
+    "moduleResolution": "Bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "resolveJsonModule": true,
+    "noUnusedLocals": true,
+    "typeRoots": ["node_modules/@types", "src/types", "./.react-router/types"],
+    "baseUrl": "./src",
+    "paths": {
+      "@/*": ["*"]
+    },
+    "noUnusedParameters": true,
+    // "verbatimModuleSyntax": true,
+    "noEmit": true,
+  },
+}

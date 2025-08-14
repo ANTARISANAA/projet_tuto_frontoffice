@@ -1,0 +1,92 @@
+// Ant Design Customization
+@import 'themeColors.scss';
+
+// Override Ant Design variables
+:root {
+  // Primary color overrides
+  --ant-primary-color: var(--primary-color);
+  --ant-primary-color-hover: var(--primary-color-hover);
+  --ant-primary-color-active: var(--primary-color-active);
+  --ant-primary-color-outline: var(--primary-color-outline);
+
+  // Success color overrides
+  --ant-success-color: var(--success-color);
+  --ant-success-color-hover: var(--success-color-hover);
+  --ant-success-color-active: var(--success-color-active);
+
+  // Warning color overrides
+  --ant-warning-color: var(--warning-color);
+  --ant-warning-color-hover: var(--warning-color-hover);
+  --ant-warning-color-active: var(--warning-color-active);
+
+  // Error color overrides
+  --ant-error-color: var(--error-color);
+  --ant-error-color-hover: var(--error-color-hover);
+  --ant-error-color-active: var(--error-color-active);
+
+  // Text color overrides
+  --ant-text-color: var(--text-color);
+  --ant-text-color-secondary: var(--text-color-secondary);
+  --ant-text-color-disabled: var(--text-color-disabled);
+
+  // Border color overrides
+  --ant-border-color: var(--border-color);
+  --ant-border-color-split: var(--border-color-split);
+
+  // Background color overrides
+  --ant-background-color: var(--background-color);
+  --ant-background-color-light: var(--background-color-light);
+  --ant-background-color-dark: var(--background-color-dark);
+
+  // Shadow overrides
+  --ant-box-shadow: var(--box-shadow);
+  --ant-box-shadow-secondary: var(--box-shadow-secondary);
+
+  // Border radius overrides
+  --ant-border-radius-base: var(--border-radius-base);
+  --ant-border-radius-sm: var(--border-radius-sm);
+  --ant-border-radius-lg: var(--border-radius-lg);
+}
+
+// Custom Ant Design component styles
+.ant-btn {
+  border-radius: var(--ant-border-radius-base);
+
+  &.ant-btn-primary {
+    background-color: var(--ant-primary-color);
+    border-color: var(--ant-primary-color);
+
+    &:hover {
+      background-color: var(--ant-primary-color-hover);
+      border-color: var(--ant-primary-color-hover);
+    }
+
+    &:active {
+      background-color: var(--ant-primary-color-active);
+      border-color: var(--ant-primary-color-active);
+    }
+  }
+}
+
+.ant-card {
+  border-radius: var(--ant-border-radius-lg);
+  box-shadow: var(--ant-box-shadow);
+
+  .ant-card-head {
+    border-bottom-color: var(--ant-border-color-split);
+  }
+}
+
+.ant-select {
+  .ant-select-selector {
+    border-radius: var(--ant-border-radius-base);
+  }
+}
+
+.ant-typography {
+  color: var(--ant-text-color);
+
+  &.ant-typography-secondary {
+    color: var(--ant-text-color-secondary);
+  }
+}
