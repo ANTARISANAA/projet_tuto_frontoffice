@@ -1,0 +1,87 @@
+@import '../../assets/styles/sass/themeColors.scss';
+
+$color_1: white;
+$background-color_1: #f2f2f2;
+$background-color_2: #e0e0e0;
+$primary: $primary-color;
+
+.err-root {
+  padding-top: 32px;
+  padding-inline: 40px;
+  min-width: 50%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.err-content {
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 200px);
+  overflow: auto;
+}
+.err-oops {
+  min-width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  h1 {
+    font-size: 24px;
+    font-weight: 500;
+  }
+  > span {
+    margin-top: 8px;
+  }
+}
+.err-details {
+  position: relative;
+  overflow: auto;
+  border-radius: 8px;
+  padding: 12px;
+  background-color: $background-color_1;
+}
+.err-details-summary {
+  align-items: center;
+  justify-content: space-between;
+}
+.err-copy {
+  height: 32px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: $background-color_2;
+  position: absolute;
+  right: 10px;
+  top: 5px;
+  padding: 8px 12px;
+  transition: all 0.4s ease;
+  justify-content: center;
+  min-width: 50px;
+  gap: 4px;
+  &:active {
+    background-color: $primary;
+  }
+  &:hover {
+    color: $color_1;
+    border-radius: 8px;
+    background-color: $primary;
+  }
+}
+.err-pre {
+  margin-top: 16px;
+  max-height: 100%;
+  overflow: auto;
+  border-radius: 8px;
+  padding: 12px;
+  background-color: $background-color_2;
+}
+.err-retry {
+  margin-top: 8px;
+}
+
+.system-error-fallback {
+  @apply flex w-full flex-col items-center justify-center;
+}

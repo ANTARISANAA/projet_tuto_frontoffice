@@ -1,4 +1,20 @@
 const scope = 'pages.Login';
 export const messages = Object.freeze({
   login: `${scope}.login`,
+  title: `${scope}.title`,
+  subtitle: `${scope}.subtitle`,
+  signIn: `${scope}.signIn`,
+  signInInstructions: `${scope}.signInInstructions`,
+  emailAddress: `${scope}.emailAddress`,
+  password: `${scope}.password`,
+  rememberMe: `${scope}.rememberMe`,
+  forgotPassword: `${scope}.forgotPassword`,
+  quickAccessByRole: `${scope}.quickAccessByRole`,
+  dentist: `${scope}.dentist`,
+  secretary: `${scope}.secretary`,
+  assistant: `${scope}.assistant`,
+  admin: `${scope}.admin`,
+  protectedBy: `${scope}.protectedBy`,
+  privacyPolicy: `${scope}.privacyPolicy`,
+  termsOfService: `${scope}.termsOfService`,
 });

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Space, Typography, Select } from 'antd';
+import { Button, Card, Select, Space, Typography } from 'antd';
 import { useTranslation } from 'react-i18next';
 import '../../i18n';
 
@@ -16,15 +16,15 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
       <Card className="w-full max-w-2xl shadow-lg">
         <div className="text-center">
-          <Title level={1} className="text-blue-600 mb-6">
+          <Title level={1} className="mb-6 text-blue-600">
             {t('welcome')}
           </Title>
 
           <div className="mb-6">
-            <Text className="text-gray-600 mb-2 block">Select Language:</Text>
+            <Text className="mb-2 block text-gray-600">Select Language:</Text>
             <Select
               value={language}
               onChange={changeLanguage}
@@ -37,14 +37,14 @@ function App() {
           </div>
 
           <div className="mb-6">
-            <Text className="text-lg mb-4 block">
+            <Text className="mb-4 block text-lg">
               {t('hello')} - {t('goodbye')}
             </Text>
           </div>
 
           <Space direction="vertical" size="large">
-            <div className="bg-white p-6 rounded-lg border">
-              <Text className="text-2xl font-bold text-green-600 mb-4 block">
+            <div className="rounded-lg border bg-white p-6">
+              <Text className="mb-4 block text-2xl font-bold text-green-600">
                 Count: {count}
               </Text>
               <Button
@@ -57,8 +57,8 @@ function App() {
               </Button>
             </div>
 
-            <div className="bg-gradient-to-r from-purple-400 to-pink-400 p-6 rounded-lg text-white">
-              <Text className="text-white text-lg">
+            <div className="rounded-lg bg-gradient-to-r from-purple-400 to-pink-400 p-6 text-white">
+              <Text className="text-lg text-white">
                 This is a beautiful gradient card using Tailwind CSS!
               </Text>
             </div>

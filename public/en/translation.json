@@ -1,9 +1,0 @@
-{
-    "login": "Connexion",
-    "pages":{
-        "Login":{
-            "login": "Login",
-            "password": "Password"
-        }
-    }
-}

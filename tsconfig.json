@@ -26,6 +26,6 @@
     },
     "noUnusedParameters": true,
     // "verbatimModuleSyntax": true,
-    "noEmit": true,
-  },
+    "noEmit": true
+  }
 }

@@ -1,104 +1,49 @@
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  Outlet,
-  Link,
-} from 'react-router-dom';
-import { Layout, Menu, Select, Space } from 'antd';
-import { useTranslation } from 'react-i18next';
-import { useState } from 'react';
-import HomePage from '../../pages/Home';
-import AboutPage from '../../pages/About';
-import ContactPage from '../../pages/Contact';
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import Administration from '../../pages/Administration';
+import Appointments from '../../pages/Appointments';
+import Billing from '../../pages/Billing';
+// Import components
+import Dashboard from '../../pages/Dashboard';
 import Login from '../../pages/Login';
+import Patients from '../../pages/Patients';
+import NotFound from '../components/NotFound';
+import { PrivateRoutes } from '../components/PrivateRoutes';
+import AppLayout from './AppLayout';
+import AppProviders from './AppProviders';
 
-const { Header, Content } = Layout;
-
-// Navigation Header Component
-function NavigationHeader() {
-  const { t, i18n } = useTranslation();
-  const [language, setLanguage] = useState('en');
-
-  const changeLanguage = (lng: string) => {
-    setLanguage(lng);
-    i18n.changeLanguage(lng);
-  };
-
-  const menuItems = [
-    {
-      key: '/',
-      label: <Link to="/">{t('home', 'Home')}</Link>,
-    },
-    {
-      key: '/login',
-      label: <Link to="/login">{t('login', 'Login')}</Link>,
-    },
-    {
-      key: '/about',
-      label: <Link to="/about">{t('about', 'About')}</Link>,
-    },
-    {
-      key: '/contact',
-      label: <Link to="/contact">{t('contact', 'Contact')}</Link>,
-    },
-  ];
-
-  return (
-    <Header className="bg-white shadow-sm border-b border-gray-200">
-      <div className="flex items-center justify-between h-full">
-        <div className="flex items-center">
-          <h1 className="text-xl font-bold text-blue-600 mr-8">
-            {t('appName', 'My App')}
-          </h1>
-          <Menu
-            mode="horizontal"
-            items={menuItems}
-            className="border-0 bg-transparent"
-          />
-        </div>
-        <Space>
-          <Select
-            value={language}
-            onChange={changeLanguage}
-            options={[
-              { value: 'en', label: 'English' },
-              { value: 'fr', label: 'Français' },
-            ]}
-            className="w-32"
-          />
-        </Space>
-      </div>
-    </Header>
-  );
-}
-
-// Main Layout Component
-function MainLayout() {
-  return (
-    <Layout className="min-h-screen">
-      <NavigationHeader />
-      <Content className="p-6 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <Outlet />
-        </div>
-      </Content>
-    </Layout>
-  );
-}
-
-// Main App Component with Routes
 export default function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="contact" element={<ContactPage />} />
-          <Route path="login" element={<Login />} />
-        </Route>
-      </Routes>
-    </Router>
+    <AppProviders>
+      <Router>
+        <Routes>
+          <Route path={PrivateRoutes.Login.path} element={<Login />} />
+          <Route path="/" element={<AppLayout />}>
+            {/* Dashboard route */}
+            <Route
+              path={PrivateRoutes.Dashboard.path}
+              element={<Dashboard />}
+            />
+            {/* Patients route */}
+            <Route path={PrivateRoutes.Patients.path} element={<Patients />} />
+            {/* Appointments route */}
+            <Route
+              path={PrivateRoutes.Appointments.path}
+              element={<Appointments />}
+            />
+            {/* Billing route */}
+            <Route path={PrivateRoutes.Billing.path} element={<Billing />} />
+            {/* Administration route */}
+            <Route
+              path={PrivateRoutes.Administration.path}
+              element={<Administration />}
+            />
+            {/* Default route - redirect to dashboard */}
+            <Route index element={<Dashboard />} />
+            {/* Catch all route */}
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </Router>
+    </AppProviders>
   );
 }
