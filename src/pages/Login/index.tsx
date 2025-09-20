@@ -1,9 +1,13 @@
-import { Button, Card, Checkbox, Form, Input, Space, Typography } from 'antd';
+import { App, Button, Card, Checkbox, Form, Input, Typography } from 'antd';
+import { useAsync } from 'react-async-states';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import LanguageSwitch from '../../core/components/LanguageSwitch';
 import { PrivateRoutes } from '../../core/components/PrivateRoutes';
 import Footer from '../../core/entrypoint/components/Footer';
+import { userRoles } from '../../utils/constants';
+import { ERROR_CODES } from '../../utils/validation/errorCodes';
+import { FormRules } from '../../utils/validation/rules';
+import { loginSource } from './data/producers';
 import { messages } from './messages';
 import type { LoginFormValues } from './types';
 import './styles.scss';
@@ -14,10 +18,30 @@ export default function Login() {
   const { t } = useTranslation();
   const [form] = Form.useForm<LoginFormValues>();
   const navigate = useNavigate();
+  const { isPending } = useAsync(loginSource);
+  const { notification } = App.useApp();
 
   const onFinish = (values: LoginFormValues) => {
-    console.log('Form values:', values);
-    navigate(PrivateRoutes.Dashboard.path);
+    loginSource.runc({
+      args: [values],
+      onError: ({ data: error }) => {
+        notification.error({
+          message:
+            error.code === ERROR_CODES.ERR_BAD_REQUEST
+              ? 'username or password is incorrect, please try again'
+              : 'Error occurred, please try again',
+        });
+      },
+      onSuccess: ({ data: userData }) => {
+        if (userData.role === userRoles.ADMIN && !userData.cabinet) {
+          notification.error({
+            message:
+              'Access Denied: You do not have permission to access this resource.',
+          });
+        }
+        navigate(PrivateRoutes.Dashboard.path);
+      },
+    });
   };
 
   return (
@@ -29,8 +53,9 @@ export default function Login() {
             <Title level={1} className="title">
               {t(messages.title)}
             </Title>
-            <Text className="subtitle">{t(messages.subtitle)}</Text>
-            <LanguageSwitch />
+            <Text className="subtitle">
+              Login to your account to get access to your dashboard successfully
+            </Text>
           </div>
         </div>
 
@@ -64,12 +89,9 @@ export default function Login() {
             style={{ gap: '1.25rem' }}
           >
             <Form.Item
-              label={t(messages.emailAddress)}
+              label="User name"
               name="email"
-              rules={[
-                { required: true, message: 'Please enter your email!' },
-                { type: 'email', message: 'Please enter a valid email!' },
-              ]}
+              rules={[FormRules.required()]}
               style={{ marginBottom: '1.25rem' }}
             >
               <Input
@@ -86,9 +108,7 @@ export default function Login() {
             <Form.Item
               label={t(messages.password)}
               name="password"
-              rules={[
-                { required: true, message: 'Please enter your password!' },
-              ]}
+              rules={[FormRules.required()]}
               style={{ marginBottom: '1.25rem' }}
             >
               <Input.Password
@@ -127,88 +147,12 @@ export default function Login() {
                   fontWeight: 600,
                   height: 'auto',
                 }}
+                disabled={isPending}
               >
                 {t(messages.signIn)}
               </Button>
             </Form.Item>
           </Form>
-        </Card>
-
-        {/* Quick Access by Role Card */}
-        <Card
-          className="role-card border-b-0 p-5"
-          title={
-            <Title
-              level={2}
-              style={{
-                margin: 0,
-                fontSize: '1.25rem',
-                fontWeight: 600,
-                color: '#1f2937',
-              }}
-            >
-              {t(messages.quickAccessByRole)}
-            </Title>
-          }
-        >
-          <Space wrap className="role-buttons">
-            <Button
-              className="role-button dentist"
-              style={{
-                background: '#dbeafe',
-                color: '#1e40af',
-                border: 'none',
-                borderRadius: '8px',
-                padding: '12px 16px',
-                fontSize: '0.875rem',
-                fontWeight: 500,
-              }}
-            >
-              {t(messages.dentist)}
-            </Button>
-            <Button
-              className="role-button secretary"
-              style={{
-                background: '#dcfce7',
-                color: '#166534',
-                border: 'none',
-                borderRadius: '8px',
-                padding: '12px 16px',
-                fontSize: '0.875rem',
-                fontWeight: 500,
-              }}
-            >
-              {t(messages.secretary)}
-            </Button>
-            <Button
-              className="role-button assistant"
-              style={{
-                background: '#e9d5ff',
-                color: '#7c3aed',
-                border: 'none',
-                borderRadius: '8px',
-                padding: '12px 16px',
-                fontSize: '0.875rem',
-                fontWeight: 500,
-              }}
-            >
-              {t(messages.assistant)}
-            </Button>
-            <Button
-              className="role-button admin"
-              style={{
-                background: '#fed7aa',
-                color: '#c2410c',
-                border: 'none',
-                borderRadius: '8px',
-                padding: '12px 16px',
-                fontSize: '0.875rem',
-                fontWeight: 500,
-              }}
-            >
-              {t(messages.admin)}
-            </Button>
-          </Space>
         </Card>
       </div>
       <Footer />

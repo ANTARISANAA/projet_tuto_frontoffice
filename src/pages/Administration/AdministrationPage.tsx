@@ -1,11 +1,9 @@
-import { Typography } from 'antd';
-
-const { Title } = Typography;
-
 export default function AdministrationPage() {
   return (
     <div className="space-y-6">
-      <Title level={1}>Administration</Title>
+      <h1 className="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-3xl font-bold tracking-tight text-transparent">
+        Administration
+      </h1>
       <p className="text-gray-600">
         Cette page permettra de configurer les paramètres du système et gérer
         les utilisateurs.

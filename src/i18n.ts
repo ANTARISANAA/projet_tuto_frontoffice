@@ -4,8 +4,8 @@ import HttpBackend from 'i18next-http-backend';
 import { initReactI18next } from 'react-i18next';
 
 export const appLanguages = {
-  fr: 'fr',
   en: 'en',
+  fr: 'fr',
 };
 
 i18n

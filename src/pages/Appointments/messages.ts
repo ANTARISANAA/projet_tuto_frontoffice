@@ -46,4 +46,10 @@ export const messages = Object.freeze({
   appointmentsFor: `${scope}.appointmentsFor`,
   appointmentsFound: `${scope}.appointmentsFound`,
   duration: `${scope}.duration`,
+  editAppointment: `${scope}.editAppointment`,
+  phoneNumber: `${scope}.phoneNumber`,
+  errorAddingAppointment: `${scope}.errorAddingAppointment`,
+  errorUpdatingAppointment: `${scope}.errorUpdatingAppointment`,
+  appointmentSuccessfullyAdded: `${scope}.appointmentSuccessfullyAdded`,
+  appointmentSuccessfullyUpdated: `${scope}.appointmentSuccessfullyUpdated`,
 });

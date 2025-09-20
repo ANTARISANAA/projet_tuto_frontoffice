@@ -4,6 +4,8 @@ const REGEX_PHONE = /^(?:0\d{8,14}|\+\d{8,14}|00\d{8,13})$/;
 
 const REGEX_NUMERIC = /^[0-9]*$/;
 
+const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[^\w]).{8,}$/;
+
 const REGEX_VALID_NUMBER = /^(?!0*$)[0-9]+$/;
 
 const REGEX_URL =
@@ -32,4 +34,5 @@ export {
   digitValidationPattern,
   isValidEmail,
   isValidPhoneNumber,
+  PASSWORD_REGEX,
 };

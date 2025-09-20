@@ -7,4 +7,6 @@ export const messages = Object.freeze({
   appointments: `${scope}.appointments`,
   billing: `${scope}.billing`,
   administration: `${scope}.administration`,
+  slots: `${scope}.slots`,
+  users: `${scope}.users`,
 });

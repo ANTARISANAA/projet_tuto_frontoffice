@@ -11,12 +11,14 @@ export function LoadingPage({
   const { t } = useTranslation();
 
   return (
-    <Spin
-      {...props}
-      className={clsx(className, 'spinner-container')}
-      tip={t(messages.loading)}
-    >
-      {children}
-    </Spin>
+    <div className="flex h-screen w-full items-center justify-center">
+      <Spin
+        {...props}
+        className={clsx(className, 'spinner-container')}
+        tip={t(messages.loading)}
+      >
+        {children}
+      </Spin>
+    </div>
   );
 }

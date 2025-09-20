@@ -1,6 +1,7 @@
 import i18n from '../../i18n';
 import {
   ALPHA_NUMERIC_REGEX,
+  PASSWORD_REGEX,
   REGEX_EMAIL,
   REGEX_PHONE,
   REGEX_URL,
@@ -49,7 +50,11 @@ export const FormRules = Object.freeze({
     pattern: REGEX_PHONE,
     message,
   }),
-
+  password: () => ({
+    pattern: PASSWORD_REGEX,
+    message:
+      'Password must contain at least one uppercase letter, one lowercase letter, one number and one special character',
+  }),
   // Check for special characters using regex
   // This pattern allows only letters and numbers
   alphanumeric: (message = i18n.t(rulesMessages.alphanumeric)) => ({
